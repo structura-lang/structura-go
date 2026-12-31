@@ -1,6 +1,9 @@
 package data
 
-import "fmt"
+import (
+	"fmt"
+	"reflect"
+)
 
 func length(inputs map[string]any) (any, error) {
 	arr, arrOk := inputs["arr"].([]any)
@@ -22,5 +25,5 @@ func equal(inputs map[string]any) (any, error) {
 		return nil, fmt.Errorf("Input `b` missing")
 	}
 
-	return a == b, nil
+	return reflect.DeepEqual(a, b), nil
 }
