@@ -1,5 +1,7 @@
 package math
 
+import "math"
+
 func toFloat64(v any) (float64, bool) {
 	switch n := v.(type) {
 	case int:
@@ -11,12 +13,22 @@ func toFloat64(v any) (float64, bool) {
 	}
 }
 
-func toInt(v any) (int, bool) {
-	switch n := v.(type) {
+func toInt64(value any) (int64, bool) {
+	switch v := value.(type) {
 	case int:
-		return n, true
+		return int64(v), true
+	case int64:
+		return v, true
+	case int32:
+		return int64(v), true
 	case float64:
-		return int(n), true
+		if math.IsNaN(v) || math.IsInf(v, 0) ||
+			math.Trunc(v) != v ||
+			v < -9223372036854775808.0 ||
+			v >= 9223372036854775808.0 {
+			return 0, false
+		}
+		return int64(v), true
 	default:
 		return 0, false
 	}
